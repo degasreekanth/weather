@@ -1,0 +1,526 @@
+body {
+  background: url("./2148933766.jpg");
+  background-position: bottom;
+  background-attachment: fixed;
+  font-family: "Comfortaa", sans-serif;
+  color: white;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Default Message */
+.default-message {
+  text-align: center;
+  margin: 50px 0;
+  padding: 20px;
+  background: rgba(212, 212, 212, 0.3);
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  width: 50%;
+  margin: 50px auto;
+}
+
+/* Unit Toggle */
+.unit-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(212, 212, 212, 0.4);
+  padding: 10px 15px;
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  z-index: 100;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2196f3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+/* Search History */
+.search-history {
+  text-align: center;
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(212, 212, 212, 0.3);
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  width: 50%;
+  margin: 20px auto;
+}
+
+.history-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.history-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.history-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.clear-history-btn {
+  background: rgba(255, 0, 0, 0.3);
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s;
+}
+
+.clear-history-btn:hover {
+  background: rgba(255, 0, 0, 0.5);
+}
+
+/* Multi-City Controls */
+.multi-city-controls {
+  text-align: center;
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(212, 212, 212, 0.3);
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  width: 50%;
+  margin: 20px auto;
+}
+
+.toggle-multi-btn {
+  background: rgba(0, 123, 255, 0.6);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.toggle-multi-btn:hover {
+  background: rgba(0, 123, 255, 0.8);
+  transform: scale(1.05);
+}
+
+.multi-city-input {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.multi-city-input input {
+  flex: 1;
+  max-width: 300px;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+}
+
+.multi-city-input button {
+  background: rgba(40, 167, 69, 0.6);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.multi-city-input button:hover {
+  background: rgba(40, 167, 69, 0.8);
+}
+
+/* Cities Grid */
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.city-card {
+  background: rgba(212, 212, 212, 0.4);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(15px);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.city-card:hover {
+  transform: translateY(-5px);
+}
+
+.city-card h3 {
+  margin: 0 0 10px 0;
+  color: #fff;
+}
+
+.city-card .temperature {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.city-card .condition {
+  margin: 10px 0;
+  opacity: 0.9;
+}
+
+.city-card .details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+  font-size: 0.9em;
+}
+
+.city-card .detail-item {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.searchBar {
+  height: 10vh;
+  /* background: black; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inputfield {
+  outline: none;
+}
+
+.searchBarParentDiv {
+  width: 50%;
+  height: fit-content;
+  position: relative;
+}
+
+.inputfield {
+  width: 100%;
+  border-radius: 25px;
+  padding: 10px;
+  outline: none;
+  border: 0px;
+}
+
+.searchIcon {
+  position: absolute;
+  right: 10px;
+  top: 5px;
+}
+
+.searchIcon:hover {
+  cursor: pointer;
+}
+
+.mainContentParentDiv {
+  height: 90vh;
+  flex-direction: row;
+}
+
+.leftDiv {
+  width: 30%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.leftChild {
+  background: rgba(212, 212, 212, 0.4);
+  width: 85%;
+  min-height: 40vh;
+  max-height: 50vh;
+  margin: auto;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.currentTempDiv h6 {
+  font-size: larger;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+#cityName {
+  font-size: xx-large;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#cityTemp {
+  font-size: x-large;
+}
+
+.rightDiv {
+  width: 70%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-right: 45px;
+}
+
+#comingFiveDaysTitle {
+  font-size: x-large;
+  margin-bottom: 10px;
+  word-wrap: break-word;
+}
+
+/* Forecast container styling */
+#forecastContainer {
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.forecastRow {
+  margin-bottom: 8px;
+  padding: 5px;
+  word-wrap: break-word;
+}
+
+.forecastRow h6 {
+  font-size: 0.9rem;
+  margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.nextFiveDays {
+  overflow: hidden;
+}
+
+.rightRow {
+  height: 27vh;
+  width: 100%;
+}
+
+.extraMetric {
+  background: rgba(212, 212, 212, 0.4);
+  padding: 5% 2%;
+  width: fit-content;
+  border-radius: 15px;
+  align-items: center;
+  backdrop-filter: blur(15px);
+}
+
+.rowTwoDiv {
+  background: rgba(212, 212, 212, 0.4);
+  backdrop-filter: blur(15px);
+  width: 45%;
+  height: 85%;
+  border-radius: 15px;
+}
+
+.todayTemp {
+  background: rgba(212, 212, 212, 0.4);
+  width: fit-content;
+  padding: 15px;
+  border-radius: 15px;
+  backdrop-filter: blur(15px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media only screen and (max-width: 767px) {
+  .leftDiv {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .rightDiv {
+    width: 100%;
+    padding-right: 0px;
+  }
+
+  .mainContentParentDiv {
+    height: 90vh;
+    flex-direction: column;
+  }
+
+  .searchBar {
+    width: 100%;
+  }
+
+  .searchBarParentDiv {
+    width: 85%;
+    height: fit-content;
+    position: relative;
+  }
+
+  .rowOne {
+    /* flex-direction: column; */
+    flex-wrap: wrap;
+    width: 85%;
+    margin: auto;
+    height: 45vh;
+  }
+
+  .rowTwo {
+    flex-direction: column;
+  }
+
+  .rowTwo {
+    gap: 10px;
+    height: 30vh;
+  }
+
+  .rowTwoDiv {
+    background: rgba(212, 212, 212, 0.4);
+    backdrop-filter: blur(15px);
+    width: 85%;
+    height: 85%;
+    border-radius: 15px;
+  }
+
+  .rowThree {
+    width: 85%;
+    margin: auto;
+  }
+
+  .todayTempParentDiv {
+    width: 100%;
+    flex-wrap: wrap;
+    margin: auto;
+    gap: 15px;
+  }
+
+  .extraMetric {
+    background: rgba(212, 212, 212, 0.4);
+    padding: 5% 2%;
+    width: fit-content;
+    border-radius: 15px;
+    align-items: center;
+  }
+
+  /* Mobile-specific overflow fixes */
+  #cityName {
+    font-size: 1.5rem;
+    white-space: normal;
+  }
+
+  .leftChild {
+    width: 90%;
+    min-height: 35vh;
+    max-height: 45vh;
+  }
+
+  #forecastContainer {
+    max-height: 150px;
+  }
+
+  .forecastRow h6 {
+    font-size: 0.8rem;
+  }
+}
